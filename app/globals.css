@@ -1401,57 +1401,59 @@ th:last-child {
   overflow: hidden;
   border-radius: 2px;
 }
+.poster-wall {
+  position: absolute;
+  left: -16%;
+  right: -16%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  transform: translateY(-50%) rotate(-9deg);
+}
+.wall-tile {
+  aspect-ratio: 2/3;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.wall-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.wall-tile img.loaded {
+  opacity: 0.88;
+}
+.cover-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--raised) 2%,
+    transparent 28%,
+    transparent 64%,
+    var(--raised) 98%
+  );
+}
+.cover-index,
+.cover-caption {
+  position: relative;
+  z-index: 1;
+}
+.cover-caption {
+  position: absolute;
+}
 .cover-index {
   font-size: 8px;
   letter-spacing: 2.3px;
   line-height: 1.8;
   color: var(--body);
-}
-.film-frame {
-  width: 45%;
-  aspect-ratio: 2/3;
-  border: 1px solid var(--line);
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 12px 17px 0 #00000035;
-  background: var(--surface);
-  color: var(--ink);
-}
-.film-frame span {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
-.film-frame small {
-  position: absolute;
-  bottom: 15px;
-  text-align: center;
-  width: 100%;
-  font-size: 7px;
-  letter-spacing: 1.3px;
-}
-.frame-one {
-  left: 12%;
-  top: 24%;
-  transform: rotate(-12deg);
-}
-.frame-two {
-  left: 44%;
-  top: 20%;
-  background: var(--amber);
-  color: var(--button-text);
-  transform: rotate(10deg);
-  border-color: var(--amber);
-}
-.frame-two svg {
-  stroke-width: 0.7;
-}
-.frame-one svg {
-  stroke-width: 0.8;
 }
 .cover-caption {
   position: absolute;
@@ -2031,18 +2033,6 @@ progress {
     width: 100%;
     margin-top: 10px;
   }
-  .film-frame {
-    width: 125px;
-    max-height: 205px;
-  }
-  .frame-one {
-    left: 32%;
-    top: 26%;
-  }
-  .frame-two {
-    left: 58%;
-    top: 22%;
-  }
   .cover-caption {
     font-size: 10px;
   }
@@ -2209,17 +2199,6 @@ progress {
   .cover-art {
     height: 270px;
   }
-  .frame-one {
-    left: 23%;
-    top: 24%;
-  }
-  .frame-two {
-    left: 54%;
-    top: 21%;
-  }
-  .film-frame {
-    width: 105px;
-  }
   .cover-index {
     font-size: 7px;
   }
@@ -2368,12 +2347,6 @@ td,
   .welcome h1 {
     font-size: 63px;
   }
-  .frame-one {
-    top: 24%;
-  }
-  .frame-two {
-    top: 21%;
-  }
 }
 @media (max-width: 420px) {
   .welcome h1 {
@@ -2382,12 +2355,6 @@ td,
   .cover-caption {
     font-size: 9px;
     bottom: 12px;
-  }
-  .frame-one {
-    width: 97px;
-  }
-  .frame-two {
-    width: 97px;
   }
 }
 

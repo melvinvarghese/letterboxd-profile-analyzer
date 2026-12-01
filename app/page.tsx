@@ -60,6 +60,7 @@ import {
   Pager,
   fmt,
   MediaConsent,
+  PosterWall,
 } from "./ui";
 import { Importer, ImportReport } from "./importer";
 import {
@@ -834,20 +835,11 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="cover-art" aria-hidden="true">
+                    <PosterWall base={base} />
                     <div className="cover-index">
                       A PERSONAL HISTORY
                       <br />
                       OF THE MOVING IMAGE
-                    </div>
-                    <div className="film-frame frame-one">
-                      <span>01</span>
-                      <Clapperboard size={56} />
-                      <small>THE FIRST IMPRESSION</small>
-                    </div>
-                    <div className="film-frame frame-two">
-                      <span>02</span>
-                      <Star size={58} />
-                      <small>THE LASTING FEELING</small>
                     </div>
                     <div className="cover-caption">
                       A closer look at your life in cinema.

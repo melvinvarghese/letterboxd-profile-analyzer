@@ -8,7 +8,39 @@ import {
   useContext,
 } from "react";
 import { X, Film, ChevronLeft, ChevronRight } from "lucide-react";
+import { POSTERS } from "../lib/posters.mjs";
 export const MediaConsent = createContext(false);
+
+const WALL_SIZE = 20;
+/** Decorative homepage wall: a fresh random set of local posters on every visit. */
+export function PosterWall({ base = "" }: { base?: string }) {
+  // Picked after mount so the static HTML and first client render match.
+  const [picks, setPicks] = useState<string[]>([]);
+  useEffect(() => {
+    const pool = [...POSTERS];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    setPicks(pool.slice(0, WALL_SIZE));
+  }, []);
+  return (
+    <div className="poster-wall">
+      {Array.from({ length: WALL_SIZE }, (_, i) => (
+        <div className="wall-tile" key={i}>
+          {picks[i] && (
+            <img
+              src={`${base}/posters/${picks[i]}`}
+              alt=""
+              decoding="async"
+              onLoad={(e) => e.currentTarget.classList.add("loaded")}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 export const fmt = (v: number | null | undefined, d = 2) =>
   v == null
     ? "—"
