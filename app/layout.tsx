@@ -1,5 +1,6 @@
 import "./globals.css";
 import Script from "next/script";
+import AdSense from "./adsense";
 
 export const metadata = {
   title: "Frame by Frame · Letterboxd Profile Analyzer",
@@ -21,6 +22,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <AdSense />
         <Script
           data-goatcounter="https://melvinvarghese.goatcounter.com/count"
           src="https://gc.zgo.at/count.js"
